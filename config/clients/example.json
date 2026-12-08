@@ -1,0 +1,8 @@
+{
+  "name": "Example Cycles",
+  "brandColor": "#0f6b4f",
+  "greeting": "Hi! Ask me anything about Example Cycles.",
+  "handoffEmail": "shop@example.com",
+  "docsDir": "../../kits/sample-business",
+  "urls": []
+}
