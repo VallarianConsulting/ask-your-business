@@ -57,6 +57,21 @@ the conversation to a human. One `<script>` tag installs it.
   mailbox (nodemailer 10.6.4).
 - Full suite: **8/8 green** (Node 24, vitest 3).
 
+## One business-info source per client (shared with the AI receptionist)
+
+The `docsDir` in a client config points at the client's business-info directory — about, FAQ,
+hours, prices, policies — and that SAME directory is the one source both Vallarian products read:
+the chatbot ingests it here, and the AI receptionist (the ai-voice-receptionist package) uploads
+it to Vapi's knowledge base via its `businessInfoDir`. One directory, two products, no second copy
+to drift.
+
+- **The shared sample**: `kits/vallarian-demo/` — the Vallarian demo business, canonical here.
+  Both products' demo installs point at it by path; it is never forked per product.
+  (`config/clients/vallarian-demo.json` points at it; its brand colour is a demo placeholder.)
+- **The shared rule**: *"I'm not sure. Want me to pass this to the team?"* — the canonical
+  not-sure wording (`server/answer.ts` `NOT_SURE_TEXT`). The receptionist's assistant carries the
+  same line verbatim in its system prompt, and its tests pin it.
+
 ## Layout
 
 ```
@@ -64,6 +79,7 @@ server/   config.ts ingest.ts retrieval.ts answer.ts handoff.ts log.ts index.ts
 widget/   widget.js        (the one script tag)
 config/   clients/*.json   (one file per client, no code edits)
 kits/     sample-business/ (the sample docs the acceptance run uses)
+          vallarian-demo/  (the shared sample: one source per client, read by BOTH products)
 tests/    off-state / 20-question / handoff
 ```
 
