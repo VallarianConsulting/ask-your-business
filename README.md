@@ -5,6 +5,8 @@ citations. Outside the docs it says *"I'm not sure. Want me to pass this to the 
 — never invented prices, hours, or policies. It captures the visitor's email and hands
 the conversation to a human. One `<script>` tag installs it.
 
+**Hire us:** [Ask Your Business on Upwork](https://www.upwork.com/services/product/2132883549645547132) · [Watch the demo](https://youtu.be/us80lOwN9qk)
+
 ## What you get
 
 - **Ingest**: PDF, DOCX, markdown/txt files and/or up to 50 URLs → chunks stored with
